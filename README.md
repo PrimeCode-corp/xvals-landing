@@ -92,6 +92,11 @@ npx shadcn@latest add <componente>
 
 ## Scripts
 
+El servidor de desarrollo escucha en `0.0.0.0:5173` para permitir la vista
+desde otros dispositivos de la misma red local. Con `npm run dev` activo,
+abre `http://IP-WIFI-DE-LA-COMPUTADORA:5173` en el otro dispositivo.
+El puerto es fijo: si está ocupado, Vite informa el conflicto.
+
 | Comando                | Descripción                                 |
 | ---------------------- | ------------------------------------------- |
 | `npm run dev`          | Servidor de desarrollo                      |

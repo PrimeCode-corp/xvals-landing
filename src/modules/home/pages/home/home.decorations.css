@@ -1,0 +1,180 @@
+/* Shared rope. Hook heights follow the sampled pixels of the original PNG. */
+.suspended-gallery {
+  --rope-height: 160px;
+  position: absolute;
+  /* The curtain plane (8) hides the rope ends and frames the entering photos. */
+  z-index: 7;
+  top: calc(240px + 15vw);
+  left: 0;
+  width: 100%;
+  height: 340px;
+  pointer-events: none;
+}
+.suspension-scroll,
+.suspension-body {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.rope-assembly {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--rope-height);
+}
+.photo-cord {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
+}
+.hanging-polaroid {
+  --sway: 0deg;
+  --settle: 0deg;
+  --hover-turn: 0deg;
+  --card-scale: 1;
+  --pitch: 0deg;
+  position: absolute;
+  top: calc(var(--rope-y) * var(--rope-height) + 8px);
+  left: var(--anchor-x);
+  width: clamp(150px, 15vw, 260px);
+  margin: 0;
+  padding: 8px 8px 24px;
+  background: #fffcf6;
+  box-shadow:
+    2px 7px 8px #4a1d3f0d,
+    6px 20px 26px #4a1d3f22;
+  transform: translateX(-50%)
+    rotate(calc(var(--angle) + var(--sway) + var(--settle) + var(--hover-turn))) perspective(950px)
+    rotateX(var(--pitch)) scale(var(--card-scale));
+  transform-origin: 50% -8px;
+  pointer-events: auto;
+}
+.suspension-night {
+  --anchor-x: 21%;
+  --rope-y: 0.58581;
+  --angle: -4deg;
+}
+.suspension-portrait {
+  --anchor-x: 50%;
+  --rope-y: 0.71952;
+  --angle: 2deg;
+  width: clamp(145px, 12vw, 225px);
+}
+.suspension-petals {
+  --anchor-x: 79%;
+  --rope-y: 0.604885;
+  --angle: -3deg;
+}
+.photo-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+}
+.suspension-night .photo-image {
+  aspect-ratio: 4/3;
+  object-fit: cover;
+}
+.suspension-portrait .photo-image {
+  aspect-ratio: 3/4;
+  object-fit: cover;
+}
+.wooden-photo-clip {
+  position: absolute;
+  z-index: 3;
+  top: -28px;
+  left: 50%;
+  width: 12px;
+  height: 40px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  border: 1px solid #86572b59;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #ad7944, #d5ad78 45%, #ab7743);
+  box-shadow: 2px 3px 4px #4a1d3f35;
+}
+.wooden-photo-clip::before {
+  position: absolute;
+  inset: -2% 12% 2% -8%;
+  content: '';
+  border-radius: 2px;
+  background:
+    repeating-linear-gradient(93deg, transparent 0 3px, #84532726 3px 4px),
+    linear-gradient(90deg, #d6ac72, #f0d4a5 35%, #d6ad76 78%, #bd8d56);
+  box-shadow: inset 1px 0 0 #fff3d1a6;
+  clip-path: polygon(0 0, 100% 0, 100% 44%, 80% 50%, 100% 57%, 100% 100%, 0 100%);
+}
+.wooden-photo-clip::after {
+  position: absolute;
+  top: 46%;
+  left: -10%;
+  width: 120%;
+  height: 8%;
+  content: '';
+  border: 1px solid #70685e;
+  border-radius: 2px;
+  background: repeating-linear-gradient(0deg, #79756d 0 1px, #d6d1c3 1px 2px);
+}
+.clip-pivot {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+}
+
+@media (max-width: 1023px) {
+  .suspended-gallery {
+    top: calc(195px + 34vw);
+    --rope-height: 120px;
+  }
+  .hanging-polaroid {
+    width: 21vw;
+  }
+  .suspension-portrait {
+    width: 19vw;
+  }
+}
+@media (max-width: 640px) {
+  .suspended-gallery {
+    top: calc(160px + 43vw);
+    --rope-height: 85px;
+    height: 210px;
+  }
+  .hanging-polaroid {
+    width: 25vw;
+    padding: 4px 4px 14px;
+  }
+  .suspension-portrait {
+    width: 24vw;
+  }
+  .suspension-night {
+    --anchor-x: 18%;
+    --rope-y: 0.55654;
+  }
+  .suspension-petals {
+    --anchor-x: 82%;
+    --rope-y: 0.57781;
+  }
+  .wooden-photo-clip {
+    width: 9px;
+  }
+}
+/* Only photographs travel: the full original rope stays fixed. */
+.suspended-gallery {
+  overflow: visible;
+}
+.gallery-anchor {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  scroll-margin-top: 80px;
+}
+.hanging-polaroid[data-copy] {
+  display: none;
+}
+.suspended-gallery[data-carousel-active] .hanging-polaroid[data-copy] {
+  display: block;
+}

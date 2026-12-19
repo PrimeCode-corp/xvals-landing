@@ -1,0 +1,610 @@
+﻿.xvals-home {
+  --wine: #2b0f24;
+  --plum: #4a1d3f;
+  --gold: #b8893b;
+  --rose: #e8b4b8;
+  --ivory: #fbf6ef;
+}
+.xvals-home a:focus-visible,
+.xvals-home button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 6px;
+}
+.xvals-home header {
+  position: relative;
+  z-index: 30;
+}
+.xvals-home nav a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.theatre-paper {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.82;
+  background: url('/images/fondoInspo4.webp') center top / max(100%, 1100px) auto repeat-y;
+  pointer-events: none;
+}
+.theatre-scene {
+  position: relative;
+  isolation: isolate;
+  height: clamp(880px, 64vw, 1020px);
+  max-width: 1680px;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+.theatre-title {
+  position: absolute;
+  z-index: 15;
+  top: 28px;
+  width: 100%;
+  text-align: center;
+  color: var(--plum);
+  font:
+    italic 500 clamp(34px, 3.3vw, 51px)/1.04 'Cormorant Garamond',
+    Georgia,
+    serif;
+  letter-spacing: -0.025em;
+}
+.theatre-title span {
+  display: block;
+}
+.theatre-crown {
+  position: absolute;
+  z-index: 10;
+  top: 155px;
+  left: 50%;
+  width: min(54vw, 840px);
+  transform: translateX(-50%);
+  scroll-margin-top: 120px;
+}
+.crown-scroll,
+.crown-motion,
+.crown-float {
+  position: relative;
+  width: 100%;
+}
+.crown-motion {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+}
+.crown-scroll {
+  perspective: 1100px;
+}
+.crown-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 16px 13px #4a1d3f20);
+}
+.crown-metal {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  mask-image: url('/images/optimized/corona5-1100.webp');
+  mask-size: 100% 100%;
+  mask-repeat: no-repeat;
+  -webkit-mask-image: url('/images/optimized/corona5-1100.webp');
+  -webkit-mask-size: 100% 100%;
+}
+.crown-sheen {
+  position: absolute;
+  inset: -15%;
+  opacity: 0;
+  background: linear-gradient(
+    112deg,
+    transparent 39%,
+    #fff9e344 45%,
+    #fffdf3e6 49%,
+    #fff9e344 53%,
+    transparent 59%
+  );
+  transform: translateX(-110%);
+  mix-blend-mode: screen;
+}
+.crown-glint {
+  position: absolute;
+  width: 13%;
+  aspect-ratio: 1;
+  opacity: 0;
+  background: radial-gradient(ellipse at center, #fffef7 0 3%, #fff6d99c 7%, transparent 53%);
+}
+.crown-glint::after {
+  content: '';
+  position: absolute;
+  inset: 15%;
+  background:
+    linear-gradient(transparent 47%, #fffdf5 50%, transparent 53%),
+    linear-gradient(90deg, transparent 47%, #fffdf5 50%, transparent 53%);
+}
+.crown-glint-one {
+  left: 43.5%;
+  top: -3%;
+}
+.crown-glint-two {
+  left: 20%;
+  top: 39%;
+}
+.crown-glint-three {
+  right: 19%;
+  top: 48%;
+}
+.scene-layer {
+  position: absolute;
+  pointer-events: none;
+}
+.layer-scroll,
+.layer-pointer {
+  width: 100%;
+  height: 100%;
+}
+.layer-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.theatre-curtain-left,
+.theatre-curtain-right {
+  z-index: 8;
+  top: -24px;
+  width: 35%;
+  height: 96%;
+}
+.theatre-curtain-left {
+  left: -9%;
+  transform-origin: top left;
+}
+.theatre-curtain-right {
+  right: -9%;
+  transform-origin: top right;
+}
+.theatre-curtain-left .layer-art,
+.theatre-curtain-right .layer-art {
+  height: 100%;
+  object-fit: fill;
+}
+.theatre-cloud-far {
+  z-index: 0;
+  width: 75%;
+  top: -19%;
+  left: 10%;
+  opacity: 0.72;
+}
+.theatre-cloud-left {
+  z-index: 1;
+  width: 33%;
+  top: -20%;
+  left: 8%;
+  opacity: 0.64;
+}
+.theatre-cloud-near {
+  z-index: 2;
+  width: 43%;
+  right: 2%;
+  top: 9%;
+  opacity: 0.72;
+}
+.theatre-flower-left,
+.theatre-flower-right {
+  z-index: 6;
+  bottom: 7%;
+  width: 21%;
+}
+.theatre-flower-left {
+  left: -5%;
+}
+.theatre-flower-left .layer-art {
+  transform: scaleX(-1);
+}
+.theatre-flower-right {
+  right: -5%;
+}
+
+@media (max-width: 1023px) {
+  .theatre-scene {
+    height: 970px;
+  }
+  .theatre-title {
+    font-size: clamp(36px, 4.7vw, 46px);
+  }
+  .theatre-crown {
+    top: 145px;
+    width: 78vw;
+  }
+  .theatre-curtain-left,
+  .theatre-curtain-right {
+    width: 40%;
+    height: 86%;
+  }
+  .theatre-curtain-left {
+    left: -12%;
+  }
+  .theatre-curtain-right {
+    right: -12%;
+  }
+  .theatre-flower-left,
+  .theatre-flower-right {
+    width: 23%;
+    bottom: 12%;
+  }
+  .theatre-cloud-near {
+    top: 2%;
+    width: 55%;
+  }
+}
+@media (max-width: 640px) {
+  .xvals-home header {
+    min-height: 76px;
+    padding: 12px 18px;
+    gap: 12px;
+  }
+  .xvals-home header img {
+    width: 98px;
+  }
+  .xvals-home nav {
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  .xvals-home nav a {
+    font-size: 12px;
+    min-height: 44px;
+  }
+  .xvals-home nav a:last-child {
+    padding: 8px 13px;
+  }
+  .theatre-scene {
+    height: calc(450px + 140vw);
+  }
+  .theatre-title {
+    top: 26px;
+    font-size: clamp(28px, 7.5vw, 42px);
+  }
+  .theatre-crown {
+    top: 125px;
+    width: 92vw;
+  }
+  .crown-metal {
+    mask-image: url('/images/optimized/corona5-600.webp');
+    -webkit-mask-image: url('/images/optimized/corona5-600.webp');
+  }
+  .theatre-curtain-left,
+  .theatre-curtain-right {
+    width: 220px;
+    height: 68%;
+    top: -18px;
+  }
+  .theatre-curtain-left {
+    left: -137px;
+  }
+  .theatre-curtain-right {
+    right: -137px;
+  }
+  .theatre-flower-left,
+  .theatre-flower-right {
+    width: 130px;
+    bottom: 27%;
+    opacity: 0.85;
+  }
+  .theatre-flower-left {
+    left: -64px;
+  }
+  .theatre-flower-right {
+    right: -64px;
+  }
+  .theatre-cloud-far {
+    width: 115%;
+    left: -8%;
+    top: -7%;
+    opacity: 0.65;
+  }
+  .theatre-cloud-left {
+    width: 60%;
+    top: -8%;
+    left: 0;
+    opacity: 0.45;
+  }
+  .theatre-cloud-near {
+    width: 75%;
+    right: -18%;
+    top: 18%;
+    opacity: 0.65;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xvals-home *,
+  .xvals-home *::before,
+  .xvals-home *::after {
+    transition: none !important;
+    scroll-behavior: auto;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:has(.xvals-home) {
+    scroll-behavior: smooth;
+  }
+}
+/* Corrections to the existing scene: viewport decorations, central content,
+   and one shared suspension plane. Natural image proportions are preserved. */
+.theatre-scene {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  height: clamp(780px, calc(100svh - 72px), 1000px);
+}
+.scene-decorations {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.theatre-title {
+  top: 25px;
+  font-family: 'Cormorant Garamond';
+  color: #4a1d3f;
+  font-style: italic;
+  font-size: clamp(34px, 3vw, 48px);
+}
+.theatre-crown {
+  top: 145px;
+  width: min(48vw, 760px);
+}
+.theatre-curtain-left,
+.theatre-curtain-right {
+  top: 0;
+  width: auto;
+  height: 100%;
+  z-index: 8;
+}
+.theatre-curtain-left {
+  left: 0;
+}
+.theatre-curtain-right {
+  right: 0;
+}
+.theatre-curtain-left .layer-scroll,
+.theatre-curtain-right .layer-scroll,
+.theatre-curtain-left .layer-pointer,
+.theatre-curtain-right .layer-pointer {
+  width: auto;
+}
+.theatre-curtain-left .layer-art,
+.theatre-curtain-right .layer-art {
+  height: 100%;
+  width: auto;
+  max-width: none;
+  object-fit: contain;
+}
+.theatre-cloud-far {
+  width: 64%;
+  left: 18%;
+  top: -30%;
+  opacity: 0.6;
+}
+.theatre-cloud-left {
+  width: 24%;
+  left: 15%;
+  top: -37%;
+  opacity: 0.5;
+}
+.theatre-cloud-near {
+  width: 32%;
+  right: 12%;
+  top: -26%;
+  opacity: 0.5;
+}
+.theatre-flower-left,
+.theatre-flower-right {
+  width: clamp(210px, 22vw, 350px);
+  bottom: 0;
+  z-index: 6;
+}
+.theatre-flower-left {
+  left: -3%;
+}
+.theatre-flower-right {
+  right: -3%;
+}
+.floral-pieces {
+  width: 100%;
+  aspect-ratio: 5/8;
+  position: relative;
+}
+.theatre-flower-left .floral-pieces {
+  transform: scaleX(-1);
+}
+.floral-piece {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: auto;
+}
+.floral-copa {
+  z-index: 0;
+}
+.floral-rosas1 {
+  z-index: 2;
+}
+.floral-rosas2,
+.floral-rosas3 {
+  z-index: 3;
+}
+@media (min-width: 1600px) {
+  .suspended-gallery {
+    top: 560px;
+  }
+}
+@media (max-width: 1023px) {
+  .theatre-scene {
+    height: calc(570px + 34vw);
+  }
+  .theatre-crown {
+    top: 140px;
+    width: 68vw;
+  }
+  .theatre-cloud-far {
+    top: -20%;
+  }
+  .theatre-cloud-left {
+    top: -18%;
+  }
+  .theatre-cloud-near {
+    top: -15%;
+  }
+  .theatre-flower-left,
+  .theatre-flower-right {
+    width: 24vw;
+  }
+}
+@media (max-width: 640px) {
+  .theatre-scene {
+    height: calc(370px + 70vw);
+  }
+  .theatre-title {
+    top: 26px;
+    font-size: clamp(27px, 7vw, 40px);
+  }
+  .theatre-crown {
+    top: 120px;
+    width: 86vw;
+  }
+  .theatre-curtain-left,
+  .theatre-curtain-right {
+    height: 100%;
+    width: 90px;
+    overflow: hidden;
+  }
+  .theatre-curtain-right .layer-art {
+    position: absolute;
+    right: 0;
+  }
+  .theatre-curtain-right .layer-scroll,
+  .theatre-curtain-right .layer-pointer {
+    position: relative;
+    width: 100%;
+  }
+  .theatre-cloud-far {
+    width: 90%;
+    left: 5%;
+    top: -12%;
+  }
+  .theatre-cloud-left {
+    width: 46%;
+    left: 7%;
+    top: -22%;
+  }
+  .theatre-cloud-near {
+    width: 52%;
+    right: 6%;
+    top: -12%;
+  }
+  .theatre-flower-left,
+  .theatre-flower-right {
+    width: 140px;
+    bottom: 0;
+  }
+  .theatre-flower-left {
+    left: -65px;
+  }
+  .theatre-flower-right {
+    right: -65px;
+  }
+}
+@media (min-width: 1024px) {
+  .theatre-scene {
+    height: max(850px, calc(100svh - 72px));
+  }
+}
+@media (min-width: 1024px) and (max-height: 800px) {
+  .theatre-scene {
+    height: 735px;
+  }
+  .theatre-crown {
+    top: 125px;
+    width: min(44vw, 650px);
+  }
+  .suspended-gallery {
+    top: 405px;
+    --rope-height: 100px;
+  }
+  .suspension-portrait {
+    width: 11vw;
+  }
+}
+@media (max-width: 640px) {
+  .theatre-flower-left,
+  .theatre-flower-right {
+    width: 190px;
+  }
+  .theatre-flower-left {
+    left: -60px;
+  }
+  .theatre-flower-right {
+    right: -60px;
+  }
+}
+/* The paper also covers the document canvas and any content below the hero. */
+html:has(.xvals-home),
+body:has(.xvals-home) {
+  min-height: 100%;
+  background: #fbf6ef url('/images/fondoInspo4.webp') center top / max(100%, 1100px) auto repeat-y;
+}
+.theatre-title {
+  left: 50%;
+  width: min(70vw, 780px);
+  transform: translateX(-50%);
+  top: 25px;
+  font-size: clamp(34px, 3.4vw, 52px);
+  line-height: 1.02;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+.theatre-title span + span {
+  margin-top: 0.08em;
+}
+.theatre-cloud-top-left {
+  z-index: 1;
+  width: 40%;
+  left: 3%;
+  top: -7%;
+  opacity: 0.65;
+}
+.theatre-cloud-top-right {
+  z-index: 1;
+  width: 42%;
+  right: 0;
+  top: -10%;
+  opacity: 0.6;
+}
+@media (max-width: 1023px) {
+  .theatre-title {
+    width: 76vw;
+    font-size: clamp(32px, 4.4vw, 43px);
+  }
+  .theatre-cloud-top-left,
+  .theatre-cloud-top-right {
+    width: 49%;
+    top: -2%;
+    opacity: 0.55;
+  }
+}
+@media (max-width: 640px) {
+  .theatre-title {
+    top: 26px;
+    width: calc(100% - 56px);
+    font-size: clamp(26px, 6.9vw, 36px);
+    line-height: 1.06;
+  }
+  .theatre-cloud-top-left {
+    left: -10%;
+    top: 0;
+    width: 70%;
+    opacity: 0.6;
+  }
+  .theatre-cloud-top-right {
+    right: -10%;
+    top: 2%;
+    width: 70%;
+    opacity: 0.55;
+  }
+}
