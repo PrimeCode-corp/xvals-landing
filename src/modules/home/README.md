@@ -1,10 +1,12 @@
-﻿# Módulo home
+# Módulo home
 
 Landing pública de XVals en `/`. Se conservan el escenario de ancho completo, la navegación original y los recursos de marca. `fondoInspo4.webp` cubre la página y el lienzo de `html`/`body`, incluido cualquier espacio fuera del hero.
 
 ## Composición
 
-Los telones se mantienen en los extremos, sin deformaciones; los arreglos florales se reconstruyen con `copa.webp` y `rosas1.webp` a `rosas3.webp`. Cinco capas de nubes se concentran arriba, detrás de la frase y cerca de los telones. El texto «Los cuentos más hermosos los cuentas tú» usa Cormorant Garamond Italic, color ciruela, composición centrada en dos líneas y tamaños específicos para móvil. Jost se mantiene para navegación e interfaz. La corona conserva sus reflejos enmascarados y movimientos moderados.
+Los telones se mantienen en los extremos, sin deformaciones; los arreglos florales se reconstruyen con `copa.webp` y `rosas1.webp` a `rosas3.webp`. Cinco capas de nubes se concentran arriba y cerca de los telones. La corona `corona12-texturizada.webp` ocupa la parte superior central, con proporciones naturales y ancho adaptable a escritorio, tablet y móvil, reducido un 25 % respecto de la versión anterior. Las versiones texturizadas 10, 12 y 13, con terciopelo burdeos y oro envejecido sobre fondo transparente, están en `public/images`; los PNG maestros y los prompts de generación están en `output/imagegen`. El encabezado «Tus quince a tu ritmo» queda disponible para lectores de pantalla. Jost se mantiene para navegación e interfaz. La corona conserva sus reflejos enmascarados y movimientos moderados.
+
+La escena recupera su distribución anterior: altura amplia en escritorio y proporciones específicas para tablet y móvil, sin limitar la portada a una sola pantalla. `CrownAura` rodea la corona con filigranas finas, halos dorados y rosados, ondas de luz y partículas que se alejan suavemente de las letras. GSAP coordina la aparición y los ciclos de luz con la entrada de la escena; los efectos se pausan al ocultar la pestaña o salir del viewport y se limpian al desmontar. Con movimiento reducido se conservan los detalles estáticos y no se activan las ondas ni las animaciones.
 
 ## Carrusel sobre una cuerda fija
 

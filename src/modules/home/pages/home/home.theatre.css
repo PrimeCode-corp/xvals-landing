@@ -35,28 +35,12 @@
   margin-inline: auto;
   perspective: 1200px;
 }
-.theatre-title {
-  position: absolute;
-  z-index: 15;
-  top: 28px;
-  width: 100%;
-  text-align: center;
-  color: var(--plum);
-  font:
-    italic 500 clamp(34px, 3.3vw, 51px)/1.04 'Cormorant Garamond',
-    Georgia,
-    serif;
-  letter-spacing: -0.025em;
-}
-.theatre-title span {
-  display: block;
-}
 .theatre-crown {
   position: absolute;
   z-index: 10;
-  top: 155px;
+  top: clamp(8px, 1vw, 20px);
   left: 50%;
-  width: min(54vw, 840px);
+  width: min(42vw, 675px);
   transform: translateX(-50%);
   scroll-margin-top: 120px;
 }
@@ -83,10 +67,10 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-  mask-image: url('/images/optimized/corona5-1100.webp');
+  mask-image: url('/images/corona12-texturizada.webp');
   mask-size: 100% 100%;
   mask-repeat: no-repeat;
-  -webkit-mask-image: url('/images/optimized/corona5-1100.webp');
+  -webkit-mask-image: url('/images/corona12-texturizada.webp');
   -webkit-mask-size: 100% 100%;
 }
 .crown-sheen {
@@ -206,12 +190,9 @@
   .theatre-scene {
     height: 970px;
   }
-  .theatre-title {
-    font-size: clamp(36px, 4.7vw, 46px);
-  }
   .theatre-crown {
-    top: 145px;
-    width: 78vw;
+    top: 16px;
+    width: 55.5vw;
   }
   .theatre-curtain-left,
   .theatre-curtain-right {
@@ -257,17 +238,8 @@
   .theatre-scene {
     height: calc(450px + 140vw);
   }
-  .theatre-title {
-    top: 26px;
-    font-size: clamp(28px, 7.5vw, 42px);
-  }
   .theatre-crown {
-    top: 125px;
-    width: 92vw;
-  }
-  .crown-metal {
-    mask-image: url('/images/optimized/corona5-600.webp');
-    -webkit-mask-image: url('/images/optimized/corona5-600.webp');
+    width: 60vw;
   }
   .theatre-curtain-left,
   .theatre-curtain-right {
@@ -337,17 +309,6 @@
   position: absolute;
   inset: 0;
   pointer-events: none;
-}
-.theatre-title {
-  top: 25px;
-  font-family: 'Cormorant Garamond';
-  color: #4a1d3f;
-  font-style: italic;
-  font-size: clamp(34px, 3vw, 48px);
-}
-.theatre-crown {
-  top: 145px;
-  width: min(48vw, 760px);
 }
 .theatre-curtain-left,
 .theatre-curtain-right {
@@ -438,9 +399,22 @@
   .theatre-scene {
     height: calc(570px + 34vw);
   }
-  .theatre-crown {
-    top: 140px;
-    width: 68vw;
+  .theatre-curtain-left,
+  .theatre-curtain-right {
+    width: clamp(70px, 18vw, 180px);
+    overflow: hidden;
+  }
+  .theatre-curtain-right .layer-art {
+    position: absolute;
+    right: 0;
+  }
+  .theatre-curtain-right .layer-scroll,
+  .theatre-curtain-right .layer-pointer {
+    position: relative;
+    width: 100%;
+  }
+  .suspended-gallery {
+    top: calc(135px + 34vw);
   }
   .theatre-cloud-far {
     top: -20%;
@@ -460,28 +434,14 @@
   .theatre-scene {
     height: calc(370px + 70vw);
   }
-  .theatre-title {
-    top: 26px;
-    font-size: clamp(27px, 7vw, 40px);
-  }
-  .theatre-crown {
-    top: 120px;
-    width: 86vw;
-  }
   .theatre-curtain-left,
   .theatre-curtain-right {
     height: 100%;
-    width: 90px;
+    width: 16vw;
     overflow: hidden;
   }
-  .theatre-curtain-right .layer-art {
-    position: absolute;
-    right: 0;
-  }
-  .theatre-curtain-right .layer-scroll,
-  .theatre-curtain-right .layer-pointer {
-    position: relative;
-    width: 100%;
+  .suspended-gallery {
+    top: calc(80px + 43vw);
   }
   .theatre-cloud-far {
     width: 90%;
@@ -520,8 +480,7 @@
     height: 735px;
   }
   .theatre-crown {
-    top: 125px;
-    width: min(44vw, 650px);
+    width: min(42vw, 495px);
   }
   .suspended-gallery {
     top: 405px;
@@ -549,19 +508,6 @@ body:has(.xvals-home) {
   min-height: 100%;
   background: #fbf6ef url('/images/fondoInspo4.webp') center top / max(100%, 1100px) auto repeat-y;
 }
-.theatre-title {
-  left: 50%;
-  width: min(70vw, 780px);
-  transform: translateX(-50%);
-  top: 25px;
-  font-size: clamp(34px, 3.4vw, 52px);
-  line-height: 1.02;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-}
-.theatre-title span + span {
-  margin-top: 0.08em;
-}
 .theatre-cloud-top-left {
   z-index: 1;
   width: 40%;
@@ -577,10 +523,6 @@ body:has(.xvals-home) {
   opacity: 0.6;
 }
 @media (max-width: 1023px) {
-  .theatre-title {
-    width: 76vw;
-    font-size: clamp(32px, 4.4vw, 43px);
-  }
   .theatre-cloud-top-left,
   .theatre-cloud-top-right {
     width: 49%;
@@ -589,12 +531,6 @@ body:has(.xvals-home) {
   }
 }
 @media (max-width: 640px) {
-  .theatre-title {
-    top: 26px;
-    width: calc(100% - 56px);
-    font-size: clamp(26px, 6.9vw, 36px);
-    line-height: 1.06;
-  }
   .theatre-cloud-top-left {
     left: -10%;
     top: 0;

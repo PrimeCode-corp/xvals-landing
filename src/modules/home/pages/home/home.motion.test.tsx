@@ -53,6 +53,10 @@ describe('Escena de XVals', () => {
     expect(card.style.opacity).toBe('')
     expect(card.style.getPropertyValue('--card-scale')).toBe('')
     expect(container.querySelector<HTMLElement>('.theatre-crown')!.style.opacity).toBe('')
+    const light = container.querySelector<HTMLElement>('.crown-light')!
+    expect(gsap.getTweensOf(light)).toHaveLength(0)
+    expect(light.style.opacity).toBe('')
+    expect(container.querySelector('.crown-atmosphere')).toHaveAttribute('aria-hidden', 'true')
     expect(container.querySelector('.suspended-gallery')).not.toHaveAttribute(
       'data-carousel-active',
     )
@@ -78,10 +82,23 @@ describe('Escena de XVals', () => {
   })
   it('reacciona al cursor y limpia animaciones, ScrollTriggers y eventos al desmontar', async () => {
     motionPreference(true)
-    vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
+    const visibility = vi.spyOn(document, 'hidden', 'get').mockReturnValue(false)
     const initialTriggers = ScrollTrigger.getAll().length
     const { container, unmount } = renderWithProviders(<HomePage />)
     const card = container.querySelector<HTMLElement>('.hanging-polaroid')!
+    const light = container.querySelector<HTMLElement>('.crown-light')!
+    const halo = container.querySelector<HTMLElement>('.crown-halo')!
+    const emitter = gsap.getTweensOf(light)[0].parent!
+    const crown = container.querySelector<HTMLElement>('.theatre-crown')!
+    expect(emitter.paused()).toBe(true)
+    gsap.getTweensOf(crown)[0].parent!.progress(1)
+    expect(emitter.paused()).toBe(false)
+    visibility.mockReturnValue(true)
+    fireEvent(document, new Event('visibilitychange'))
+    expect(emitter.paused()).toBe(true)
+    visibility.mockReturnValue(false)
+    fireEvent(document, new Event('visibilitychange'))
+    expect(emitter.paused()).toBe(false)
     const button = card
     fireEvent.pointerEnter(button)
     await waitFor(() =>
@@ -89,6 +106,9 @@ describe('Escena de XVals', () => {
     )
     unmount()
     expect(gsap.getTweensOf(card)).toHaveLength(0)
+    expect(gsap.getTweensOf(light)).toHaveLength(0)
+    expect(gsap.getTweensOf(halo)).toHaveLength(0)
+    expect(light.style.opacity).toBe('')
     expect(ScrollTrigger.getAll()).toHaveLength(initialTriggers)
     expect(card.style.getPropertyValue('--card-scale')).toBe('')
     fireEvent.pointerEnter(button)

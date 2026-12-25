@@ -65,7 +65,6 @@ export function useTheatreMotion() {
             { opacity: 0, y: 28, duration: 1.4, stagger: 0.12 },
             0.65,
           )
-          .from('.theatre-title span', { opacity: 0, y: 14, duration: 1.2, stagger: 0.16 }, 0.8)
           .from(
             '.theatre-crown',
             {
@@ -88,6 +87,12 @@ export function useTheatreMotion() {
             2,
           )
           .set('.crown-sheen', { opacity: 0 }, 3.7)
+          .from('.crown-atmosphere', { opacity: 0, duration: 1.6 }, 1.3)
+          .from(
+            '.crown-flourish',
+            { strokeDasharray: 1, strokeDashoffset: 1, duration: 2.2, stagger: 0.12 },
+            1.5,
+          )
         cards.forEach((card, index) => {
           intro.fromTo(
             card,
@@ -139,6 +144,58 @@ export function useTheatreMotion() {
             paused: true,
           }),
         )
+        page.querySelectorAll('.crown-halo').forEach((halo, index) => {
+          ambient.push(
+            gsap.to(halo, {
+              scale: 1.12 + index * 0.06,
+              opacity: index ? 0.8 : 1,
+              duration: 4.6 + index * 1.2,
+              repeat: -1,
+              yoyo: true,
+              ease: 'sine.inOut',
+              paused: true,
+            }),
+          )
+        })
+        page.querySelectorAll('.crown-light-wave').forEach((wave, index) => {
+          ambient.push(
+            gsap
+              .timeline({ paused: true, repeat: -1, repeatDelay: 3, delay: index * 3.4 })
+              .fromTo(
+                wave,
+                { scale: 0.72, opacity: 0 },
+                { scale: 0.92, opacity: 0.28, duration: 1.8, ease: 'sine.out' },
+              )
+              .to(wave, { scale: 1.2, opacity: 0, duration: 3.8, ease: 'sine.out' }),
+          )
+        })
+        page.querySelectorAll<HTMLElement>('.crown-light').forEach((light, index) => {
+          // Percent positions adapt to the logo; only transforms and opacity animate.
+          const driftX = (Number(light.dataset.lightX) - 50) * 0.65
+          const driftY = (Number(light.dataset.lightY) - 38) * 0.6
+          ambient.push(
+            gsap
+              .timeline({
+                paused: true,
+                repeat: -1,
+                repeatDelay: 1.2 + (index % 3) * 0.8,
+                delay: (index % 6) * 0.65,
+              })
+              .fromTo(
+                light,
+                { x: -driftX, y: -driftY, scale: 0.3, opacity: 0 },
+                { x: 0, y: 0, scale: 1, opacity: 0.9, duration: 2.5, ease: 'sine.out' },
+              )
+              .to(light, {
+                x: driftX * 0.35,
+                y: driftY * 0.35,
+                opacity: 0,
+                scale: 0.45,
+                duration: 2,
+                ease: 'sine.inOut',
+              }),
+          )
+        })
         page
           .querySelectorAll<HTMLElement>('[class*="theatre-cloud"] .layer-art')
           .forEach((cloud, index) => {

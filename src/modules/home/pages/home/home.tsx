@@ -1,3 +1,4 @@
+import { CrownAura } from './components/CrownAura'
 import { SceneDecorations } from './components/SceneDecorations'
 import { SuspendedPhotos } from './components/SuspendedPhotos'
 import { homeStyles as styles } from './home.styles'
@@ -5,6 +6,7 @@ import { useTheatreMotion } from './hooks/useTheatreMotion'
 
 import './home.decorations.css'
 import './home.theatre.css'
+import './home.crown.css'
 
 export function HomePage() {
   const pageRef = useTheatreMotion()
@@ -39,25 +41,19 @@ export function HomePage() {
       <main className={styles.main} id="hero" tabIndex={-1}>
         <section className={styles.scene} aria-labelledby="hero-title">
           <SceneDecorations />
-          <h1
-            className={styles.title}
-            id="hero-title"
-            aria-label="Los cuentos más hermosos los cuentas tú."
-          >
-            <span>Los cuentos más hermosos</span>
-            <span>los cuentas tú.</span>
+          <h1 className="sr-only" id="hero-title">
+            Tus quince a tu ritmo
           </h1>
           <div className="theatre-crown" id="tu-sello">
             <div className="crown-scroll">
               <div className="crown-motion">
                 <div className="crown-float">
+                  <CrownAura />
                   <img
                     className="crown-image"
-                    src="/images/optimized/corona5-1100.webp"
-                    srcSet="/images/optimized/corona5-600.webp 600w, /images/optimized/corona5-1100.webp 1100w"
-                    sizes="(max-width: 640px) 92vw, (max-width: 1023px) 78vw, 57vw"
-                    width="1100"
-                    height="550"
+                    src="/images/corona12-texturizada.webp"
+                    width="1672"
+                    height="941"
                     alt="Tus quince a tu Ritmo"
                     fetchPriority="high"
                   />

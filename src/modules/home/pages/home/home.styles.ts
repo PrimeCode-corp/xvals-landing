@@ -21,5 +21,4 @@ export const homeStyles = {
   ),
   main: cn('relative'),
   scene: cn('theatre-scene'),
-  title: cn('theatre-title'),
 } as const

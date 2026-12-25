@@ -25,7 +25,7 @@ describe('AppRouter', () => {
     renderAt('/')
 
     expect(
-      screen.getByRole('heading', { name: 'Los cuentos más hermosos los cuentas tú.' }),
+      screen.getByRole('heading', { name: 'Tus quince a tu ritmo' }),
     ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/')
     expect(screen.getByRole('navigation', { name: 'Navegación principal' })).toBeInTheDocument()
@@ -50,7 +50,7 @@ describe('AppRouter', () => {
     renderAt('/')
 
     expect(screen.getByRole('main')).toContainElement(
-      screen.getByRole('heading', { name: 'Los cuentos más hermosos los cuentas tú.' }),
+      screen.getByRole('heading', { name: 'Tus quince a tu ritmo' }),
     )
   })
 
@@ -59,7 +59,7 @@ describe('AppRouter', () => {
     renderAt('/login')
 
     expect(
-      await screen.findByRole('heading', { name: 'Los cuentos más hermosos los cuentas tú.' }),
+      await screen.findByRole('heading', { name: 'Tus quince a tu ritmo' }),
     ).toBeInTheDocument()
     expect(window.location.pathname).toBe('/')
   })
